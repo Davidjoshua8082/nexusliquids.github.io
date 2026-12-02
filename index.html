@@ -1,150 +1,383 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NexusLiquid Logistics | Tech-Enabled Chemical 3PL & Digital Control Tower</title>
-    <!-- Tailwind CSS -->
-    <script src="https://tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cloudflare.com">
-</head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #060b19;
+            --bg-card: #0f172a;
+            --bg-card-hover: #162038;
+            --border: #1e293b;
+            --border-accent: rgba(34, 211, 238, 0.35);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --cyan: #22d3ee;
+            --cyan-dark: #06b6d4;
+            --blue: #3b82f6;
+            --emerald: #10b981;
+        }
 
-    <!-- Navigation -->
-    <nav class="bg-slate-950/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-slate-950 font-black text-lg">
-                    N
-                </div>
-                <span class="text-xl font-extrabold tracking-tight text-white">
-                    NexusLiquid <span class="text-cyan-400 font-semibold">Logistics</span>
-                </span>
-            </a>
-            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-                <a href="#canvas" class="hover:text-cyan-400 transition">6-Point Canvas</a>
-                <a href="#verticals" class="hover:text-cyan-400 transition">Cargo & Modalities</a>
-                <a href="#corridors" class="hover:text-cyan-400 transition">Trade Corridors</a>
-            </div>
-            <div class="flex items-center space-x-3">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" 
-                   class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 px-3.5 py-2 rounded-lg text-sm font-medium transition">
-                    <i class="fa-brands fa-github text-base"></i>
-                    <span class="hidden sm:inline">GitHub</span>
-                </a>
-                <a href="#contact" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-4 py-2 rounded-lg text-sm font-bold transition">
-                    Partner / Invest
-                </a>
-            </div>
-        </div>
-    </nav>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    <!-- Hero Section -->
-    <header class="relative overflow-hidden border-b border-slate-900">
-        <div class="max-w-5xl mx-auto px-6 py-24 md:py-32 text-center relative z-10">
-            <div class="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-6">
-                <i class="fa-solid fa-anchor"></i> Headquartered in Singapore • Global Maritime Hub
-            </div>
-            <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight">
-                Asset-Light Digital Control Tower for <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Global Bulk Liquid Logistics</span>
-            </h1>
-            <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-3xl mx-auto leading-relaxed">
-                Bridging high-yield chemical supply chains across Southeast Asia, North Asia, India, and the Middle East via ISO tank containers, multi-layer flexibags, and real-time IoT telemetry.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#contact" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-8 py-3.5 rounded-lg font-bold transition shadow-lg shadow-cyan-500/20 inline-flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-paper-plane"></i> Request Shipper Quote or Pitch Deck
-                </a>
-                <a href="#canvas" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 px-8 py-3.5 rounded-lg font-semibold transition inline-flex items-center justify-center gap-2">
-                    Explore Our 6-Point Canvas
-                </a>
-            </div>
+        html {
+            scroll-behavior: smooth;
+        }
 
-            <!-- Key Credibility Strip -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-10 border-t border-slate-800/80 text-left">
-                <div>
-                    <div class="text-2xl font-extrabold text-white">25+ Years</div>
-                    <div class="text-xs text-slate-400 mt-1">Founder ISO Tank & Ocean Freight Leadership</div>
-                </div>
-                <div>
-                    <div class="text-2xl font-extrabold text-cyan-400">Asset-Light</div>
-                    <div class="text-xs text-slate-400 mt-1">Pure NVOCC & Smart Backhaul Allocation</div>
-                </div>
-                <div>
-                    <div class="text-2xl font-extrabold text-white">IMO 3, 6, 8, 9</div>
-                    <div class="text-xs text-slate-400 mt-1">Certified Hazardous & High-Purity Handling</div>
-                </div>
-                <div>
-                    <div class="text-2xl font-extrabold text-cyan-400">4 Key Hubs</div>
-                    <div class="text-xs text-slate-400 mt-1">SEA • North Asia • India • Middle East</div>
-                </div>
-            </div>
-        </div>
-    </header>
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
 
-    <!-- 6-Block Lean Canvas Section -->
-    <section id="canvas" class="max-w-6xl mx-auto px-6 py-20">
-        <div class="text-center mb-14">
-            <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest">Strategic Blueprint</span>
-            <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">The NexusLiquid 6-Point Canvas</h2>
-            <p class="text-slate-400 mt-3 max-w-2xl mx-auto">How we eliminate container imbalances, regulatory bottlenecks, and visibility gaps in bulk liquid transport.</p>
-        </div>
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            <!-- Block 1: The Problem -->
-            <div class="bg-slate-900/90 p-7 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-cyan-400 text-xs font-bold tracking-wider uppercase">01 / The Problem</span>
-                    <i class="fa-solid fa-triangle-exclamation text-slate-600"></i>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-3">Stranded Assets & Blind Spots</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    Legacy chemical operators are weighed down by heavy container ownership, costly empty tank repositioning, fragmented customs compliance, and poor real-time cargo telemetry.
-                </p>
-            </div>
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
 
-            <!-- Block 2: Customer Segments -->
-            <div class="bg-slate-900/90 p-7 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-cyan-400 text-xs font-bold tracking-wider uppercase">02 / Target Shippers</span>
-                    <i class="fa-solid fa-industry text-slate-600"></i>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-3">High-Yield Chemical Producers</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    Multi-national petrochemical plants, SEA oleochemical exporters, and ultra-high-purity specialty chemical suppliers serving semiconductor and electronics hubs.
-                </p>
-            </div>
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(6, 11, 25, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
 
-            <!-- Block 3: Unique Value Proposition -->
-            <div class="bg-slate-900/90 p-7 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-cyan-400 text-xs font-bold tracking-wider uppercase">03 / Value Proposition</span>
-                    <i class="fa-solid fa-tower-broadcast text-slate-600"></i>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-3">The Singapore Digital Moat</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    Zero balance-sheet drag paired with a proprietary control tower, TradeNet customs automation, ATEX-certified IoT sensors, and SGD 5M marine pollution indemnity cover.
-                </p>
-            </div>
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
 
-            <!-- Block 4: The Solution -->
-            <div class="bg-slate-900/90 p-7 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-cyan-400 text-xs font-bold tracking-wider uppercase">04 / The Solution</span>
-                    <i class="fa-solid fa-microchip text-slate-600"></i>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-3">Smart Allocation & Telemetry</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    Algorithmic triangular trade routing matches empty third-party backhaul tanks with active shipper demand while tracking live temperature, pressure, and GPS location.
-                </p>
-            </div>
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
 
-            <!-- Block 5: Channels & Corridors -->
-            <div class="bg-slate-900/90 p-7 rounded-2xl border border-slate-800 hover:border-cyan-500/50 transition">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-cyan-400 text-xs font-bold tracking-wider uppercase">05 / Channels & Network</span>
-                    <i class="fa-solid fa-route text-slate-600"></i>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-3">Direct Enterprise & Port Hubs</h3>
+        .brand-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: #060b19;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        .brand span {
+            color: var(--cyan);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--cyan);
+            background: var(--bg-card-hover);
+        }
+
+        .btn-primary {
+            background: var(--cyan);
+            color: #060b19;
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(34, 211, 238, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #67e8f9;
+            transform: translateY(-1px);
+        }
+
+        .btn-lg {
+            padding: 14px 28px;
+            font-size: 1rem;
+        }
+
+        /* Hero Section */
+        header {
+            padding: 96px 0 72px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            background: radial-gradient(circle at top center, rgba(34, 211, 238, 0.1) 0%, transparent 65%);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34, 211, 238, 0.1);
+            border: 1px solid var(--border-accent);
+            color: var(--cyan);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.75rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            max-width: 900px;
+            margin: 0 auto 24px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--cyan), #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto 36px;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 64px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .stat-value.accent {
+            color: var(--cyan);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Section Headings */
+        section {
+            padding: 84px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 54px;
+        }
+
+        .section-kicker {
+            color: var(--cyan);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 2.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* 6-Point Canvas Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-2px);
+        }
+
+        .card-step {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        /* Verticals Band */
+        .band {
+            background: rgba(15, 23, 42, 0.55);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .tag-cyan { background: rgba(34, 211, 238, 0.12); color: var(--cyan); }
+        .tag-green { background: rgba(16, 185, 129, 0.12); color: var(--emerald); }
+        .tag-blue { background: rgba(59, 130, 246, 0.12); color: #60a5fa; }
+
+        /* Corridors & Founder Split */
+        .split-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 44px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .corridor-list {
+            list-style: none;
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .corridor-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .check-dot {
+            color: var(--cyan);
+            font-weight: 800;
+        }
+
+        .founder-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .founder-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .avatar {
+            width: 52px;
+            height: 52px;
